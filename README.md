@@ -9,6 +9,7 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 | 文件 | 说明 |
 |---|---|
 | `peprotect.exe` | 命令行工具本体（Windows x64，单文件，无运行时依赖）。发行版已用自身引擎最强加固（--full + extreme 预设），本体即加固产物 |
+| `peprotect-1.1.0-hotfix.exe` | 与 peprotect.exe 完全相同的修复版二进制，换了文件名——GitHub 文件下载有几分钟缓存，旧链接可能仍给到首批 1.1.0 的旧文件，下载这个一定是新版 |
 | `SHA256SUMS.txt` | peprotect.exe 的 SHA256 校验和 |
 
 ## 快速上手
