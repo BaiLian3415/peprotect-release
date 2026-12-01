@@ -1,8 +1,8 @@
-# PEProtect v1.1.0 正式版
+# PEProtect v1.1.2 正式版
 
 PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成只有字节码的形式，代码经自研虚拟机解释执行，配合反调试、加密与授权校验，提高逆向与二次打包的门槛。
 
-本仓库是 v1.1.0 的发行仓库：只放发行文件，不放源码。源码在私有仓库 `peprotect-internal`。
+本仓库当前提供 v1.1.2：只放发行文件，不放源码。源码在私有仓库 `peprotect-internal`。
 
 ## 发行文件
 
@@ -37,6 +37,7 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 ## 版本
 
+- v1.1.2（2026-12-01）：增强 `low`、`medium`、`power` 和 `max` 四档预设，界面和打包回执以档位名称标识。包含 `Verify` 和 `Info` 的 PE 入口读取边界修复，可在读取前识别截断的入口跳板。
 - v1.1.0 TUI 更新（2026-12-01）：发行程序直接启动终端界面，移除产品命令行子命令。自保护后的 Windows manifest 保持可读。
 
 - v1.1.0（2026-11-30）：预设（low/medium/power/max，JSON 导入导出）、内置 dump、挑函数保护（--functions）、OpenCode 风格终端界面；ASLR 已完成（--aslr 可与 --encrypt-sections / --integrity 联用，仍不支持 --strip-relocs）。源码提交 `30dd970`，tag `v1.1.0`（CI 第 150 次全绿）。
