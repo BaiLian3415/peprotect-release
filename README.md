@@ -8,35 +8,26 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 | 文件 | 说明 |
 |---|---|
-| `peprotect.exe` | 命令行工具本体（Windows x64，单文件，无运行时依赖）。发行版已用自身引擎最强加固（--full + extreme 预设），本体即加固产物 |
-| `SHA256SUMS.txt` | peprotect.exe 的 SHA256 校验和 |
+| `peprotect.exe` | Windows x64 单文件终端界面，已使用 PEProtect 自身引擎加固 |
+| `SHA256SUMS.txt` | `peprotect.exe` 的 SHA256 校验和 |
 
 ## 快速上手
 
-```bat
-peprotect vmp app.exe app_protected.exe --full   加固（虚拟化整个程序）
-peprotect vmp app.exe app_protected.exe          加固（默认选项）
-peprotect vmp app.exe app_protected.exe --preset max   用 max 预设加固
-peprotect preset list                            查看内置预设
-peprotect                                        打开终端界面（TUI）
-peprotect dump app.exe                           查看 PE 与可虚拟化函数
-peprotect verify app_protected.exe               校验
-peprotect info app.exe                           查看 PE
-peprotect hwid                                   本机指纹
-peprotect vmtest                                 引擎自检
-```
+在支持虚拟终端序列的交互式 Windows 控制台中运行 `peprotect.exe`，即可打开全屏界面。方向键选择，Enter 确认，Esc 返回，主菜单按 Q 退出。
 
-`peprotect vmp` 不带参数会打印完整选项表。也可以只虚拟化指定函数：`--virtualize-export` / `--virtualize-rva` / `--functions main,0x12e4`。
+- **Protect an image** 选择输入和输出文件，并可选预设或指定要虚拟化的函数。
+- **Presets** 查看、导入和导出预设。
+- **Dump an image** 和 **Describe a PE image** 查看 PE 信息。
+- **Verify a protected image** 校验加固产物。主菜单还提供机器指纹、授权签发和引擎自检。
 
 ## 系统要求
 
-- Windows x64（Server 2022 / VS 2022 构建并验证通过）
-- 单个 EXE，静态链接，无运行时依赖，拷到哪都能用
+- Windows x64 和支持虚拟终端序列的交互式控制台，例如 Windows Terminal。
 
 ## 验证状态
 
-- GitHub Actions `windows-2022`（Server 2022，VS 2022）：CI 100% 全绿（8/8），--full 模式产物可正常运行。
-- 尚未验证：VS 2026 预设路径、Win11 客户端上的实际行为。
+- 本次发行文件通过 Windows manifest 检查、加固完整性校验及 ConPTY 交互测试，覆盖菜单、Dump、Verify 和退出。
+- 此构建关闭了依赖 Zydis 的可选详细反汇编功能。
 
 ## 已知限制
 
@@ -45,6 +36,8 @@ peprotect vmtest                                 引擎自检
 - 详见源码仓库 README 的“已知限制”一节。
 
 ## 版本
+
+- v1.1.0 TUI 更新（2026-12-01）：发行程序直接启动终端界面，移除产品命令行子命令。自保护后的 Windows manifest 保持可读。
 
 - v1.1.0（2026-11-30）：预设（low/medium/power/max，JSON 导入导出）、内置 dump、挑函数保护（--functions）、OpenCode 风格终端界面；ASLR 已完成（--aslr 可与 --encrypt-sections / --integrity 联用，仍不支持 --strip-relocs）。源码提交 `30dd970`，tag `v1.1.0`（CI 第 150 次全绿）。
   - 修复版二进制（2026-11-30 当晚，第二版）：首批 1.1.0 二进制自保护配方含环境拒绝开关，在开着 VBS / 内存完整性 / Hyper-V 的机器上会静默拒绝运行（无任何输出）。第一次修复（`2fdfd75`，只从配方里删掉开关）没有生效——`--level 3` / `--full` 会自动把这些开关重新打开；真正的修复（源码提交 `daf3e49`）是新增 `--no-deep-scan` / `--no-hook-check` 开关并在配方里用 `--no-anti-vm --no-deep-scan --no-hook-check --no-watchdog --no-watchdog-scan` 明确关掉，CI 收据确认四个开关均已关闭；同时新增 manifest 完整性检查，防止打包损坏导致加载器拒载。已下载旧二进制的请重新下载，SHA256 见 SHA256SUMS.txt。
