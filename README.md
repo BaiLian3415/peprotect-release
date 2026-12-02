@@ -26,6 +26,8 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 ## 验证状态
 
+- 发行构建来自源码提交 `f018ef14a7974d6684ddbe38a0d062094f649edc`，使用 Visual Studio 2026 在 Windows x64 本机验收。
+
 - 本次发行文件通过 Windows manifest 检查、加固完整性校验及 ConPTY 交互测试，覆盖菜单、Dump、Verify 和退出。
 - 此构建关闭了依赖 Zydis 的可选详细反汇编功能。
 
@@ -37,7 +39,7 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 ## 版本
 
-- v1.1.2（2026-12-01）：增强 `low`、`medium`、`power` 和 `max` 四档预设，界面和打包回执以档位名称标识。包含 `Verify` 和 `Info` 的 PE 入口读取边界修复，可在读取前识别截断的入口跳板。
+- v1.1.2（2026-12-02 构建更新）：增强预设的 x64 函数变异并加入原生 MBA；函数选择支持直接原生调用目标和相应的调用表回执。Release 验收包含 9/9 CTest，以及自保护镜像的 manifest 和 ConPTY 回归。此前 2026-12-01 的预设档位显示与 `Verify`/`Info` 入口边界修复也包含在内。
 - v1.1.0 TUI 更新（2026-12-01）：发行程序直接启动终端界面，移除产品命令行子命令。自保护后的 Windows manifest 保持可读。
 
 - v1.1.0（2026-11-30）：预设（low/medium/power/max，JSON 导入导出）、内置 dump、挑函数保护（--functions）、OpenCode 风格终端界面；ASLR 已完成（--aslr 可与 --encrypt-sections / --integrity 联用，仍不支持 --strip-relocs）。源码提交 `30dd970`，tag `v1.1.0`（CI 第 150 次全绿）。
