@@ -1,8 +1,8 @@
-# PEProtect v1.1.2 正式版
+# PEProtect v1.1.3 正式版
 
 PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成只有字节码的形式，代码经自研虚拟机解释执行，配合反调试、加密与授权校验，提高逆向与二次打包的门槛。
 
-本仓库当前提供 v1.1.2：只放发行文件，不放源码。源码在私有仓库 `peprotect-internal`。
+本仓库当前提供 v1.1.3：只放发行文件，不放源码。源码在私有仓库 `peprotect-internal`。
 
 ## 发行文件
 
@@ -15,6 +15,8 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 在支持虚拟终端序列的交互式 Windows 控制台中运行 `peprotect.exe`，即可打开全屏界面。方向键选择，Enter 确认，Esc 返回，主菜单按 Q 退出。
 
+界面支持简体中文和英文，默认跟随 Windows 显示语言。主菜单按 `L` 可即时切换，也可设置 `PEPROTECT_LANG=zh-CN` 或 `PEPROTECT_LANG=en` 指定启动语言。设置 `NO_COLOR=1` 可关闭颜色。
+
 - **Protect an image** 选择输入和输出文件，并可选预设或指定要虚拟化的函数。
 - **Presets** 查看、导入和导出预设。
 - **Dump an image** 和 **Describe a PE image** 查看 PE 信息。
@@ -26,9 +28,8 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 ## 验证状态
 
-- 发行构建来自源码提交 `f018ef14a7974d6684ddbe38a0d062094f649edc`，使用 Visual Studio 2026 在 Windows x64 本机验收。
-
-- 本次发行文件通过 Windows manifest 检查、加固完整性校验及 ConPTY 交互测试，覆盖菜单、Dump、Verify 和退出。
+- 发行构建来自源码提交 `49b0e67bddc5e003069bc1153d4499e4966915ab`，使用 Visual Studio 2026 在 Windows x64 本机验收。
+- 全部 9 项 CTest 通过。自保护后的发行文件通过 Windows manifest、加固结构校验和 ConPTY 回归，覆盖中英文切换、无色模式、Unicode 路径和保护产物校验。
 - 此构建关闭了依赖 Zydis 的可选详细反汇编功能。
 
 ## 已知限制
@@ -39,6 +40,7 @@ PE 程序加固工具：把原生 x64 / x86 PE 程序（EXE 与 DLL）加固成�
 
 ## 版本
 
+- v1.1.3（2026-12-02）：更新 TUI 的菜单分组、焦点和结果状态，支持简体中文和英文。窄窗口下按键提示可换行，报告可逐行滚动或翻页。
 - v1.1.2（2026-12-02 构建更新）：增强预设的 x64 函数变异并加入原生 MBA；函数选择支持直接原生调用目标和相应的调用表回执。Release 验收包含 9/9 CTest，以及自保护镜像的 manifest 和 ConPTY 回归。此前 2026-12-01 的预设档位显示与 `Verify`/`Info` 入口边界修复也包含在内。
 - v1.1.0 TUI 更新（2026-12-01）：发行程序直接启动终端界面，移除产品命令行子命令。自保护后的 Windows manifest 保持可读。
 
