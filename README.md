@@ -6,12 +6,13 @@ PEProtect 提供 Windows EXE、DLL 加固，以及 Linux ELF 可执行文件和�
 
 在 [Releases](https://github.com/BaiLian3415/peprotect-release/releases/latest) 选择适合你的文件。
 
-- Windows x64 下载 `peprotect.exe`，无需安装。
-- Linux 下载 x86-64 或 ARM64 的 `peprotect-inspect` 压缩包。
+- Windows x64 加固工具下载 `peprotect-windows-x64.exe`，无需安装。
+- Windows x86 和 ARM64 分别下载 `peprotect-inspect-windows-x86.zip` 和 `peprotect-inspect-windows-arm64.zip`，用于检查可执行文件和库。
+- Linux 下载与系统架构匹配的 `peprotect-inspect` 压缩包，提供 x86-64、x86、ARM64 和 ARMv7。
 
 ## 使用
 
-在 Windows Terminal 中运行 `peprotect.exe`，在主菜单选择「加固镜像」（Protect an image），再选输入文件和输出路径。在主菜单按 `L` 可切换中英文。
+在 Windows Terminal 中运行 `peprotect-windows-x64.exe`，在主菜单选择「加固镜像」（Protect an image），再选输入文件和输出路径。在主菜单按 `L` 可切换中英文。Windows 检查器解压后运行 `peprotect-inspect.exe`。
 
 在 Linux 上解压后运行 `./peprotect-inspect` 打开终端菜单。也可以直接检查 ELF 文件。
 
@@ -24,8 +25,8 @@ Linux 版也支持授权与发行签名的签发和校验。
 
 ## 校验下载
 
-在下载目录中核对 SHA-256。Windows 使用 `SHA256SUMS.txt`，Linux 使用 `SHA256SUMS-inspect.txt`。
+用 `SHA256SUMS.txt` 核对 Windows x64 加固工具，用 `SHA256SUMS-inspect.txt` 核对 Windows 和 Linux 检查器压缩包。
 
 ```powershell
-Get-FileHash .\peprotect.exe -Algorithm SHA256
+Get-FileHash .\peprotect-windows-x64.exe -Algorithm SHA256
 ```
