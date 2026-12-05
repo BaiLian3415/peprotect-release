@@ -14,7 +14,7 @@ PEProtect 提供 Windows EXE、DLL 加固，以及 Linux ELF 可执行文件和�
 
 在 Windows Terminal 中运行 `peprotect-windows-x64.exe`，在主菜单选择「加固镜像」（Protect an image），再选输入文件和输出路径。在主菜单按 `L` 可切换中英文。Windows 检查器解压后运行 `peprotect-inspect.exe`。
 
-在 Linux 上解压后运行 `./peprotect-inspect` 打开终端菜单。也可以直接检查 ELF 文件。
+在 Linux 上解压后运行 `./peprotect-inspect` 打开全屏终端菜单。方向键选择，Enter 打开，Esc 返回，Q 退出。也可以直接检查 ELF 文件。
 
 ```sh
 ./peprotect-inspect -json ./libexample.so
