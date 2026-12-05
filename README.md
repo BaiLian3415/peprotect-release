@@ -1,30 +1,30 @@
 # PEProtect
 
-PEProtect 是一款 Windows 程序加固工具，支持 x86 和 x64 的 EXE、DLL。可以用预设加固文件，也可以手动选择要保护的函数。
+PEProtect 提供 Windows EXE、DLL 加固，以及 Linux ELF 可执行文件和共享库的检查与基础加固。Windows 版支持 x86 和 x64 文件，可以使用预设，也可以手动选择要保护的函数。
 
 ## 下载
 
 在 [Releases](https://github.com/BaiLian3415/peprotect-release/releases/latest) 选择适合你的文件。
 
 - Windows x64 下载 `peprotect.exe`，无需安装。
-- Linux 或 macOS 下载对应架构的 `peprotect-inspect` 压缩包。macOS 需要 13 或更新版本。
+- Linux 下载 x86-64 或 ARM64 的 `peprotect-inspect` 压缩包。
 
 ## 使用
 
 在 Windows Terminal 中运行 `peprotect.exe`，在主菜单选择「加固镜像」（Protect an image），再选输入文件和输出路径。在主菜单按 `L` 可切换中英文。
 
-Linux 和 macOS 解压后运行：
+在 Linux 上解压后运行 `./peprotect-inspect` 打开终端菜单。也可以直接检查 ELF 文件。
 
 ```sh
-./peprotect-inspect ./程序或库
 ./peprotect-inspect -json ./libexample.so
+./peprotect-inspect audit ./libexample.so
 ```
 
-检查器可以读取 ELF、Mach-O、PE 和 ar 归档，显示文件类型和架构。它只做文件检查，暂不加固 ELF 或 Mach-O。
+Linux 版也支持授权与发行签名的签发和校验。
 
 ## 校验下载
 
-在下载目录中核对 SHA-256。Windows 使用 `SHA256SUMS.txt`，Linux 和 macOS 使用 `SHA256SUMS-inspect.txt`。
+在下载目录中核对 SHA-256。Windows 使用 `SHA256SUMS.txt`，Linux 使用 `SHA256SUMS-inspect.txt`。
 
 ```powershell
 Get-FileHash .\peprotect.exe -Algorithm SHA256
