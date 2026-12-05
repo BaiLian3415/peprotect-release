@@ -23,6 +23,8 @@ PEProtect 提供 Windows EXE、DLL 加固，以及 Linux ELF 可执行文件和�
 
 Linux 版也支持授权与发行签名的签发和校验。
 
+Linux ARM64 和 ARMv7 已通过虚拟机回归测试。Windows ARM64 检查器已在 Windows PE ARM64 中验证启动和 PE 识别。
+
 ## 校验下载
 
 用 `SHA256SUMS.txt` 核对 Windows x64 加固工具，用 `SHA256SUMS-inspect.txt` 核对 Windows 和 Linux 检查器压缩包。
