@@ -8,7 +8,7 @@ PEProtect 是一款 Windows 程序加固工具，支持 x86 和 x64 的 EXE、DL
 
 ## 使用
 
-在 Windows Terminal 或 PowerShell 中运行 `peprotect.exe`，在主菜单选择「加固」并指定输入文件和输出路径。方向键移动，Enter 确认，Esc 返回。在主菜单按 `L` 切换中文和英文。
+在 Windows Terminal 中运行 `peprotect.exe`，在主菜单选择「加固镜像」（Protect an image），再选输入文件和输出路径。方向键移动，Enter 确认，Esc 返回。在主菜单按 `L` 切换中文和英文。
 
 ## 校验下载
 
