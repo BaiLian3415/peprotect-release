@@ -32,3 +32,9 @@ Linux ARM64 和 ARMv7 已通过虚拟机回归测试。Windows ARM64 检查器�
 ```powershell
 Get-FileHash .\peprotect-windows-x64.exe -Algorithm SHA256
 ```
+
+从 v1.3.13 起，可用 GitHub CLI 验证发布文件的签名。下面以 Windows x64 文件为例，检查器压缩包也用同一条命令验证。
+
+~~~powershell
+gh attestation verify .\peprotect-windows-x64.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml
+~~~
