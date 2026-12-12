@@ -1,1 +1,1 @@
-08e5b7b1110fa61bcd00f30d71efbbef1ac60ace744130de47bcc6d9c77e2d75  peprotect-windows-x64.exe
+027119b1e0724064fa6be06db907d1c6b56a5314d8c806980b191114688d3bb0  peprotect-windows-x64.exe
