@@ -1,6 +1,8 @@
 # PEProtect
 
-PEProtect v1.4.5 提供 Windows PE 文件检查、发行签名与验签、授权签发，以及 Linux ELF 检查与基础加固。
+PEProtect v1.4.6 提供 Windows PE 文件检查、发行签名与验签、授权签发，以及 Linux ELF 检查与基础加固。
+
+**本次更新** Windows x64 的结果栏明确显示当前操作的状态。操作成功不代表整个版本已经验收，也不代表文件已通过发布者签名验证。
 
 **升级说明** 所有 Windows 版本的程序名统一为 `peprotect.exe`，所有 Linux 版本统一为 `peprotect`。升级时请更新快捷方式和脚本中的旧路径。不同架构请解压到不同目录，以免同名文件互相覆盖。检查功能不会执行目标文件。
 
@@ -42,5 +44,5 @@ Windows x86、ARM64 解压后运行 `peprotect.exe`，Linux 解压后运行 `./p
 
 ```powershell
 Get-FileHash .\peprotect.exe -Algorithm SHA256
-gh attestation verify .\peprotect.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml --source-ref refs/tags/v1.4.5
+gh attestation verify .\peprotect.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml --source-ref refs/tags/v1.4.6
 ```
