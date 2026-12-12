@@ -1,8 +1,8 @@
 # PEProtect
 
-PEProtect v1.4.6 提供 Windows PE 文件检查、发行签名与验签、授权签发，以及 Linux ELF 检查与基础加固。
+PEProtect v1.4.7 提供 Windows PE 文件检查、发行签名与验签、授权签发，以及 Linux ELF 检查与基础加固。
 
-**本次更新** Windows x64 的结果栏明确显示当前操作的状态。操作成功不代表整个版本已经验收，也不代表文件已通过发布者签名验证。
+**本次更新** Windows x64 的中英文菜单、表单和操作提示会按窗口宽度换行。结果页底部新增阅读进度条，白色和薄荷青色星点沿已读部分移动。进度表示当前可见末行在报告中的位置，不是任务完成度。
 
 **升级说明** 所有 Windows 版本的程序名统一为 `peprotect.exe`，所有 Linux 版本统一为 `peprotect`。升级时请更新快捷方式和脚本中的旧路径。不同架构请解压到不同目录，以免同名文件互相覆盖。检查功能不会执行目标文件。
 
@@ -18,7 +18,7 @@ PEProtect v1.4.6 提供 Windows PE 文件检查、发行签名与验签、授权
 
 ## Windows x64
 
-在 Windows Terminal 中打开程序。用方向键选择操作，Enter 打开，Esc 返回，按 L 切换中英文，Q 退出。设置环境变量 `NO_COLOR` 可关闭颜色。
+在 Windows Terminal 中打开程序。用方向键选择操作，Enter 打开，Esc 返回，按 L 切换中英文，Q 退出。在结果页用方向键或 PgUp、PgDn 滚动，按 U 可开关 Ultra 粒子动效。设置环境变量 `NO_COLOR` 可关闭颜色和动画。
 
 - 在「转储镜像」按 Enter 选取文件，或按 Tab 输入路径，查看节、导入、导出、重定位、资源和证书表。
 - 「查看 PE 信息」显示文件架构、入口点和镜像大小等摘要。
@@ -44,5 +44,5 @@ Windows x86、ARM64 解压后运行 `peprotect.exe`，Linux 解压后运行 `./p
 
 ```powershell
 Get-FileHash .\peprotect.exe -Algorithm SHA256
-gh attestation verify .\peprotect.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml --source-ref refs/tags/v1.4.6
+gh attestation verify .\peprotect.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml --source-ref refs/tags/v1.4.7
 ```
