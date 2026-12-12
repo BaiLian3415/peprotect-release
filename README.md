@@ -1,8 +1,8 @@
 # PEProtect
 
-PEProtect v1.4.4 提供 Windows PE 文件检查、发行签名与验签、授权签发，以及 Linux ELF 检查与基础加固。
+PEProtect v1.4.5 提供 Windows PE 文件检查、发行签名与验签、授权签发，以及 Linux ELF 检查与基础加固。
 
-**升级说明** 本版已移除沙箱识别、反调试、反分析和自保护运行时。Windows 端不再提供 EXE/DLL 打包、函数虚拟化、保护预设或已加固镜像的内部校验。检查功能不会执行目标文件。已有的独立发行签名仍可用发布者证书验证。
+**升级说明** 所有 Windows 版本的程序名统一为 `peprotect.exe`，所有 Linux 版本统一为 `peprotect`。升级时请更新快捷方式和脚本中的旧路径。不同架构请解压到不同目录，以免同名文件互相覆盖。检查功能不会执行目标文件。
 
 ## 下载
 
@@ -10,7 +10,7 @@ PEProtect v1.4.4 提供 Windows PE 文件检查、发行签名与验签、授权
 
 | 平台 | 文件 |
 | --- | --- |
-| Windows x64 | `peprotect-windows-x64.exe` |
+| Windows x64 | `peprotect.exe` |
 | Windows x86、ARM64 | `peprotect-inspect-windows-x86.zip`、`peprotect-inspect-windows-arm64.zip` |
 | Linux x86-64、x86、ARM64、ARMv7 | `peprotect-inspect-linux-<架构>.tar.gz` |
 
@@ -25,11 +25,13 @@ PEProtect v1.4.4 提供 Windows PE 文件检查、发行签名与验签、授权
 
 ## 跨平台检查器
 
-解压后启动 `peprotect-inspect` 或 `peprotect-inspect.exe` 进入菜单。检查器支持 PE、ELF、Mach-O 和 ar 格式。Linux 下也可以用命令行检查 ELF 文件。
+Windows x86、ARM64 解压后运行 `peprotect.exe`，Linux 解压后运行 `./peprotect` 进入菜单。检查器支持 PE、ELF、Mach-O 和 ar 格式。Linux 下也可以用命令行检查 ELF 文件。
+
+跨平台检查器可在 Windows 下签发含试用天数或运行次数限制的授权，校验和扣减这类授权需要 Linux。
 
 ```sh
-./peprotect-inspect -json ./libexample.so
-./peprotect-inspect audit -check ./libexample.so
+./peprotect -json ./libexample.so
+./peprotect audit -check ./libexample.so
 ```
 
 `harden` 将更改写入新 ELF 文件。Linux 软件包附带 `seal_delivery.py`，配合 Python 3 和 OpenSSL 3 使用。
@@ -39,6 +41,6 @@ PEProtect v1.4.4 提供 Windows PE 文件检查、发行签名与验签、授权
 用 `SHA256SUMS.txt` 核对 Windows x64 程序，用 `SHA256SUMS-inspect.txt` 核对六个检查器压缩包。GitHub 发布证明关联发布仓库、标签及文件摘要。Windows x64 程序未附带 Authenticode 签名。
 
 ```powershell
-Get-FileHash .\peprotect-windows-x64.exe -Algorithm SHA256
-gh attestation verify .\peprotect-windows-x64.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml --source-ref refs/tags/v1.4.4
+Get-FileHash .\peprotect.exe -Algorithm SHA256
+gh attestation verify .\peprotect.exe --repo BaiLian3415/peprotect-release --predicate-type https://github.com/BaiLian3415/peprotect-release/release-publication/v1 --signer-workflow BaiLian3415/peprotect-release/.github/workflows/publish.yml --source-ref refs/tags/v1.4.5
 ```

@@ -29,15 +29,21 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
           mkdir staging
-          gh release download "$TAG" --dir staging --pattern 'peprotect-*.exe' \
+          gh release download "$TAG" --dir staging --pattern 'peprotect.exe' \
             --pattern 'peprotect-inspect-*.zip' --pattern 'peprotect-inspect-*.tar.gz' \
             --pattern 'SHA256SUMS*.txt'
           cmp SHA256SUMS.txt staging/SHA256SUMS.txt
           cmp SHA256SUMS-inspect.txt staging/SHA256SUMS-inspect.txt
-          cmp peprotect-windows-x64.exe staging/peprotect-windows-x64.exe
+          cmp peprotect.exe staging/peprotect.exe
           (
             cd staging
             sha256sum --strict --check SHA256SUMS.txt SHA256SUMS-inspect.txt
+            for archive in peprotect-inspect-windows-*.zip; do
+              unzip -Z1 "$archive" | grep -Fx 'peprotect.exe'
+            done
+            for archive in peprotect-inspect-linux-*.tar.gz; do
+              tar -tzf "$archive" | grep -Fx 'peprotect'
+            done
             cat SHA256SUMS.txt SHA256SUMS-inspect.txt | cut -d ' ' -f 3 | sort > "$RUNNER_TEMP/signed-assets"
             find . -maxdepth 1 -type f ! -name 'SHA256SUMS*.txt' -printf '%f\n' | sort | \
               diff - "$RUNNER_TEMP/signed-assets"
